@@ -146,13 +146,7 @@ public class ClasspathAddMvnDepsCellMagicCommandTest {
     Assertions.assertThat(depNames.containsAll(expected)).isTrue();
     Assertions.assertThat(expected.stream().allMatch(text::contains)).isTrue();
 
-    Files.walk(Paths.get(mvnDir)).forEach(path -> {
-      try {
-        FileUtils.forceDelete(path.toFile());
-      } catch (IOException e) {
-        e.printStackTrace();
-      }
-    });
+    FileUtils.deleteQuietly(Paths.get(mvnDir).toFile());
   }
 
   private static void prepareLocalMavenRepository() throws IOException {

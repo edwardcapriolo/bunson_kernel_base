@@ -46,3 +46,26 @@ wrapper; no system Gradle installation is required.
 * [kotlin kernel](https://github.com/twosigma/beakerx_kernel_kotlin)
 * [scala kernel](https://github.com/twosigma/beakerx_kernel_scala)
 * [sql kernel](https://github.com/twosigma/beakerx_kernel_sql)
+
+### Install Groovy and Scala Together
+
+When the sibling repositories are checked out next to this repository:
+
+```text
+workspace/
+  beakerx_kernel_base/
+  beakerx_kernel_groovy/
+  beakerx_kernel_scala/
+```
+
+run:
+
+```bash
+./install-all.sh lab
+```
+
+The script builds the base once, builds and installs both kernel distributions
+into one virtual environment, installs both kernelspecs, and starts JupyterLab.
+Use `./install-all.sh console groovy` or `./install-all.sh console scala` to
+start a kernel-specific Jupyter console. Set
+`WORKSPACE_DIR` or `VENV_DIR` to override the sibling workspace or virtualenv.
