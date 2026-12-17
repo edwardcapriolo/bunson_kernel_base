@@ -22,9 +22,9 @@ dependencies {
 publishing {
     publications {
         maven(MavenPublication) {
-            groupId = 'com.twosigma'
-            artifactId = 'beakerx-runtimetools'
-            version = "$beakerxVersion"
+            groupId = 'io.teknek.bunson'
+            artifactId = 'bunson-runtimetools'
+            version = "$bunsonVersion"
             from components.java
         }
     }

@@ -1,0 +1,74 @@
+
+/*
+ *  Copyright 2017 TWO SIGMA OPEN SOURCE, LLC
+ *
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at
+ *
+ *         http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ */
+package io.teknek.bunson.easyform;
+
+import io.teknek.bunson.KernelTest;
+import io.teknek.bunson.kernel.KernelManager;
+import io.teknek.bunson.KernelTestFactory;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.security.NoSuchAlgorithmException;
+
+import static io.teknek.bunson.widget.TestWidgetUtils.verifyInternalOpenCommMsgWitLayout;
+import static io.teknek.bunson.widget.TestWidgetUtils.verifyMsgForProperty;
+import static java.util.Arrays.asList;
+
+public class EasyFormViewTest {
+
+  private KernelTest groovyKernel;
+
+  @BeforeEach
+  public void setUp() throws Exception {
+    groovyKernel = KernelTestFactory.getKernel();
+    KernelManager.register(groovyKernel);
+
+  }
+
+  @AfterEach
+  public void tearDown() throws Exception {
+    KernelManager.register(null);
+  }
+
+  @Test
+  public void shouldSendCommOpenWhenCreate() throws Exception {
+    //given
+    //when
+    new EasyFormView(asList());
+    //then
+    verifyInternalOpenCommMsgWitLayout(groovyKernel.getPublishedMessages(), EasyFormView.MODEL_NAME_VALUE, EasyFormView.VIEW_NAME_VALUE);
+  }
+
+  @Test
+  public void shouldSendCommMsgWhenEasyFormNameChange() throws Exception {
+    //given
+    EasyFormView widget = easyForm();
+    //when
+    widget.setEasyFormName("title2");
+    //then
+    verifyMsgForProperty(groovyKernel, EasyFormView.EASY_FORM_NAME, "title2");
+  }
+
+  private EasyFormView easyForm() throws NoSuchAlgorithmException {
+    EasyFormView widget = new EasyFormView(asList());
+    groovyKernel.clearPublishedMessages();
+    return widget;
+  }
+
+
+}

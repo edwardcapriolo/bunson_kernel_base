@@ -27,7 +27,7 @@ jobs:
       run: |
          echo "TMP=$USERPROFILE\\AppData\\Local\\Temp" >> $GITHUB_ENV
          echo "TEMP=$USERPROFILE\\AppData\\Local\\Temp" >> $GITHUB_ENV
-    - name: Build BeakerX Kernel Base
+    - name: Build Bunson Kernel Base
       shell: bash -l {0}
       run: 
         ./gradlew install -PjavaVersion=${{ matrix.java }} --warning-mode all

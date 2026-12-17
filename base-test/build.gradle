@@ -14,9 +14,9 @@ dependencies {
 publishing {
     publications {
         maven(MavenPublication) {
-            groupId = 'com.twosigma'
-            artifactId = 'beakerx-kernel-base-test'
-            version = "$beakerxVersion"
+            groupId = 'io.teknek.bunson'
+            artifactId = 'bunson-kernel-base-test'
+            version = "$bunsonVersion"
             from components.java
         }
     }

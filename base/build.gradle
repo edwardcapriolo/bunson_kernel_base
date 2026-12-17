@@ -42,9 +42,9 @@ dependencies {
 publishing {
     publications {
         maven(MavenPublication) {
-            groupId = 'com.twosigma'
-            artifactId = 'beakerx-kernel-base'
-            version = "$beakerxVersion"
+            groupId = 'io.teknek.bunson'
+            artifactId = 'bunson-kernel-base'
+            version = "$bunsonVersion"
             from components.java
         }
     }
@@ -83,9 +83,9 @@ compileJava.dependsOn prepareBuildVersion
 task jvmInspectJavaDoc(type: Javadoc) {
     source = sourceSets.main.allJava
     classpath = sourceSets.main.compileClasspath
-    options.doclet = "com.twosigma.beakerx.doclet.BeakerxDoclet"
+    options.doclet = "io.teknek.bunson.doclet.BunsonDoclet"
     options.docletpath = [file("../doclet/build/libs/doclet.jar")]
-    options.addStringOption("subpackages", "com.twosigma.beakerx")
+    options.addStringOption("subpackages", "io.teknek.bunson")
     options.addStringOption("sourcepath", "../base/src/main/java")
     options.addStringOption("encoding", "UTF-8")
 }
@@ -94,10 +94,11 @@ jvmInspectJavaDoc.dependsOn(':doclet:jar')
 
 
 task moveInspectJson(type: Copy) {
-    from("beakerx_inspect.json")
+    from("bunson_inspect.json")
     into("build/resources/main")
 }
 
+javadoc.dependsOn moveInspectJson
 jvmInspectJavaDoc.finalizedBy moveInspectJson
 compileJava.finalizedBy jvmInspectJavaDoc
 compileTestJava.dependsOn moveInspectJson

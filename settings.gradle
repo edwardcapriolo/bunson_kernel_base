@@ -23,6 +23,6 @@ include 'runtimetools'
 //include 'demoProjects'
 //include 'demoProjects:loadMagicJarDemo'
 //include 'demoProjects:demo'
-//include 'demoProjects:BeakerXClasspathTest'
+//include 'demoProjects:BunsonClasspathTest'
 
 

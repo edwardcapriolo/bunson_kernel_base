@@ -8,8 +8,9 @@ MODE="${1:-lab}"
 CONSOLE_KERNEL="${2:-groovy}"
 
 KERNEL_REPOS=(
-  beakerx_kernel_groovy
-  beakerx_kernel_scala
+  bunson_kernel_groovy
+  bunson_kernel_scala
+  bunson_kernel_clojure
 )
 
 if ! command -v java >/dev/null 2>&1; then
@@ -41,13 +42,17 @@ for repo in "${KERNEL_REPOS[@]}"; do
   fi
 
   case "$repo" in
-    beakerx_kernel_groovy)
+    bunson_kernel_groovy)
       distribution_dir="$repo_dir/groovy-dist"
-      installer_name=beakerx_kernel_groovy
+      installer_name=bunson_kernel_groovy
       ;;
-    beakerx_kernel_scala)
+    bunson_kernel_scala)
       distribution_dir="$repo_dir/scala-dist"
-      installer_name=beakerx_kernel_scala
+      installer_name=bunson_kernel_scala
+      ;;
+    bunson_kernel_clojure)
+      distribution_dir="$repo_dir/clojure-dist"
+      installer_name=bunson_kernel_clojure
       ;;
     *)
       echo "No distribution mapping for $repo" >&2
@@ -69,11 +74,11 @@ case "$MODE" in
     ;;
   console)
     case "$CONSOLE_KERNEL" in
-      groovy|scala)
+      groovy|scala|clojure)
         exec jupyter console --kernel "$CONSOLE_KERNEL"
         ;;
       *)
-        echo "Console kernel must be groovy or scala." >&2
+        echo "Console kernel must be groovy, scala, or clojure." >&2
         exit 2
         ;;
     esac
