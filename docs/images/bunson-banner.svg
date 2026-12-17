@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
+  <title id="title">Bunson JVM kernels for Jupyter</title>
+  <desc id="desc">An original illustration of a Bunson burner wearing glasses beside the Bunson name.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#13233f"/>
+      <stop offset="1" stop-color="#285d70"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff7a3d"/>
+      <stop offset="1" stop-color="#ffd166"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="260" rx="24" fill="url(#background)"/>
+  <circle cx="770" cy="35" r="110" fill="#ffffff" opacity=".06"/>
+  <circle cx="840" cy="225" r="150" fill="#61d4c7" opacity=".08"/>
+
+  <g transform="translate(82 28)">
+    <path d="M110 82 C92 61 102 35 126 18 C119 45 145 49 147 72 C155 49 181 42 177 15 C205 43 207 75 184 96 Z" fill="url(#flame)" stroke="#ffdc88" stroke-width="4"/>
+    <path d="M145 78 C135 61 146 49 157 39 C157 57 172 61 165 79 Z" fill="#fff1b8"/>
+    <path d="M84 104 h128 l-13 93 H97 Z" fill="#dbe8ed" stroke="#0d172b" stroke-width="7"/>
+    <path d="M76 104 h144 l-9 23 H85 Z" fill="#89a9b5" stroke="#0d172b" stroke-width="7"/>
+    <path d="M112 137 h70 M108 157 h78 M105 177 h84" stroke="#527583" stroke-width="7" stroke-linecap="round"/>
+    <path d="M57 202 h182 l18 22 H39 Z" fill="#f08b4d" stroke="#0d172b" stroke-width="7"/>
+    <path d="M37 224 h222" stroke="#0d172b" stroke-width="8" stroke-linecap="round"/>
+
+    <g fill="#f6fbfc" stroke="#0d172b" stroke-width="7">
+      <circle cx="117" cy="98" r="30"/>
+      <circle cx="181" cy="98" r="30"/>
+      <path d="M147 98 h4" fill="none"/>
+    </g>
+    <circle cx="126" cy="102" r="6" fill="#0d172b" stroke="none"/>
+    <circle cx="172" cy="102" r="6" fill="#0d172b" stroke="none"/>
+    <path d="M91 91 C72 82 58 83 47 92 M207 91 C226 82 240 83 251 92" fill="none" stroke="#0d172b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M139 122 Q149 130 159 122" fill="none" stroke="#0d172b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(345 68)">
+    <text x="0" y="76" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700" letter-spacing="3">BUNSON</text>
+    <text x="5" y="119" fill="#9de5dc" font-family="Arial, Helvetica, sans-serif" font-size="25" letter-spacing="5">JVM KERNELS FOR JUPYTER</text>
+    <path d="M5 145 H493" stroke="#ffb36b" stroke-width="5" stroke-linecap="round"/>
+    <text x="5" y="181" fill="#d9edf0" font-family="Arial, Helvetica, sans-serif" font-size="19">Groovy  |  Scala  |  Clojure</text>
+  </g>
+</svg>

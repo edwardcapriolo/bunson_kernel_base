@@ -1,0 +1,93 @@
+/*
+ *  Copyright 2018 TWO SIGMA OPEN SOURCE, LLC
+ *
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at
+ *
+ *         http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ */
+package io.teknek.bunson.kernel.magic.command.functionality;
+
+import io.teknek.bunson.MessageFactoryTestMock;
+import io.teknek.bunson.KernelExecutionTest;
+import io.teknek.bunson.KernelSetUpFixtureTest;
+import io.teknek.bunson.evaluator.EvaluatorResultTestWatcher;
+import io.teknek.bunson.kernel.KernelRunner;
+import io.teknek.bunson.message.Message;
+import io.teknek.bunson.widget.TestWidgetUtils;
+import org.junit.jupiter.api.Test;
+
+import java.util.Optional;
+
+import static io.teknek.bunson.KernelExecutionTest.DEMO_JAR_NAME;
+import static io.teknek.bunson.KernelExecutionTest.LOAD_MAGIC_JAR_DEMO_JAR_NAME;
+import static io.teknek.bunson.evaluator.EvaluatorResultTestWatcher.waitForIdleMessage;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public abstract class ClasspathAddDynamicMagicCommandTest extends KernelSetUpFixtureTest {
+
+  public ClasspathAddDynamicMagicCommandTest(KernelRunner kernelRunner) {
+    super(kernelRunner);
+  }
+
+  @Test
+  public void handleDynamicMagics() throws InterruptedException {
+    //given
+    String code = "" +
+            "a = true" + "\n" +
+            "b = \"" + KernelExecutionTest.DEMO_JAR + "\"" + "\n" +
+            "c = \"/tmp/dictC\"" + "\n";
+    runCode(code);
+    //when
+    String magicCode = "%classpath add dynamic a ? b : c" + "\n";
+    Message magicMessage = MessageFactoryTestMock.createExecuteRequestMessage(magicCode);
+    kernelSocketsService.handleMsg(magicMessage);
+    //then
+    verifyResult();
+  }
+
+  private void verifyResult() throws InterruptedException {
+    Optional<Message> updateMessage = EvaluatorResultTestWatcher.waitForUpdateMessage(kernelSocketsService.getKernelSockets());
+    String text =  (String) TestWidgetUtils.getState(updateMessage.get()).get("value");
+    assertTrue(text.contains(DEMO_JAR_NAME), "No jar added");
+  }
+
+  @Test
+  public void shouldSupportList() throws InterruptedException {
+    //given
+    String code = "" +
+            "location1 = \"" + KernelExecutionTest.DEMO_JAR + "\"" + "\n" +
+            "location2 = \"" + KernelExecutionTest.LOAD_MAGIC_DEMO_JAR + "\"" + "\n";
+    runCode(code);
+    //when
+    String magicCode = "%classpath add dynamic [location1, location2]" + "\n";
+    Message magicMessage = MessageFactoryTestMock.createExecuteRequestMessage(magicCode);
+    kernelSocketsService.handleMsg(magicMessage);
+    //then
+    verifyList();
+  }
+
+  private void verifyList() throws InterruptedException {
+    Optional<Message> idleMessage = waitForIdleMessage(kernelSocketsService.getKernelSockets());
+    assertThat(idleMessage).isPresent();
+    Optional<Message> updateMessage = EvaluatorResultTestWatcher.waitForUpdateMessage(kernelSocketsService.getKernelSockets());
+    String text =  (String) TestWidgetUtils.getState(updateMessage.get()).get("value");
+    assertTrue(text.contains(DEMO_JAR_NAME) && text.contains(LOAD_MAGIC_JAR_DEMO_JAR_NAME), "Should be two added jars");
+  }
+
+  private void runCode(String code) throws InterruptedException {
+    Message message = MessageFactoryTestMock.createExecuteRequestMessage(code);
+    kernelSocketsService.handleMsg(message);
+    Optional<Message> idleMessage = waitForIdleMessage(kernelSocketsService.getKernelSockets());
+    assertThat(idleMessage).isPresent();
+    kernelSocketsService.clear();
+  }
+}
