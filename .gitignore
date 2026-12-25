@@ -6,3 +6,16 @@
 .gradle/
 /build/
 */build/
+
+# Jupyter scratch
+.ipynb_checkpoints/
+Untitled*.ipynb
+
+# Python
+*.py[cod]
+__pycache__/
+*.egg-info/
+.venv/
+
+# Editor swap files
+*.swp

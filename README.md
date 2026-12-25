@@ -41,7 +41,7 @@ wrapper; no system Gradle installation is required.
 ## Related repositories:
 * [clojure kernel](https://github.com/twosigma/bunson_kernel_clojure)
 * [groovy kernel](https://github.com/twosigma/bunson_kernel_groovy)
-* [java kernel](https://github.com/twosigma/bunson_kernel_java)
+* [java kernel](https://github.com/edwardcapriolo/bunson_kernel_java)
 * [kotlin kernel](https://github.com/twosigma/bunson_kernel_kotlin)
 * [scala kernel](https://github.com/twosigma/bunson_kernel_scala)
 * [sql kernel](https://github.com/twosigma/bunson_kernel_sql)
@@ -55,6 +55,7 @@ workspace/
   bunson_kernel_base/
   bunson_kernel_groovy/
   bunson_kernel_scala/
+  bunson_kernel_java/
 ```
 
 run:
@@ -63,10 +64,11 @@ run:
 ./install-all.sh lab
 ```
 
-The script builds the base once, builds and installs the Groovy, Scala, and
-Clojure kernel distributions into one virtual environment, installs all three
+The script builds the base once, builds and installs the Groovy, Scala, Clojure,
+and Java kernel distributions into one virtual environment, installs all four
 kernelspecs, and starts JupyterLab.
 Use `./install-all.sh console groovy` or `./install-all.sh console scala` to
 start a kernel-specific Jupyter console. Use
-`./install-all.sh console clojure` for Clojure. Set
+`./install-all.sh console clojure` for Clojure, or
+`./install-all.sh console java` for Java. Set
 `WORKSPACE_DIR` or `VENV_DIR` to override the sibling workspace or virtualenv.

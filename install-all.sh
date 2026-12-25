@@ -11,6 +11,7 @@ KERNEL_REPOS=(
   bunson_kernel_groovy
   bunson_kernel_scala
   bunson_kernel_clojure
+  bunson_kernel_java
 )
 
 if ! command -v java >/dev/null 2>&1; then
@@ -54,6 +55,10 @@ for repo in "${KERNEL_REPOS[@]}"; do
       distribution_dir="$repo_dir/clojure-dist"
       installer_name=bunson_kernel_clojure
       ;;
+    bunson_kernel_java)
+      distribution_dir="$repo_dir/java-dist"
+      installer_name=bunson_kernel_java
+      ;;
     *)
       echo "No distribution mapping for $repo" >&2
       exit 1
@@ -74,17 +79,17 @@ case "$MODE" in
     ;;
   console)
     case "$CONSOLE_KERNEL" in
-      groovy|scala|clojure)
+      groovy|scala|clojure|java)
         exec jupyter console --kernel "$CONSOLE_KERNEL"
         ;;
       *)
-        echo "Console kernel must be groovy, scala, or clojure." >&2
+        echo "Console kernel must be groovy, scala, clojure, or java." >&2
         exit 2
         ;;
     esac
     ;;
   *)
-    echo "Usage: $0 [lab|console [groovy|scala]]" >&2
+    echo "Usage: $0 [lab|console [groovy|scala|clojure|java]]" >&2
     exit 2
     ;;
 esac
